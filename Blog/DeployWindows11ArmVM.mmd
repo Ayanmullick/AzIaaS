@@ -1,43 +1,111 @@
 ---
-title: Windows 11 Arm VM in Central US
 config:
+  theme: base
+  look: classic
+  htmlLabels: true
+  themeCSS: |-
+    /* Visio coordinates in the reference view, at 352 pixels per drawing inch. */
+    .cluster .cluster-label, .edgeLabels .edgeLabel { display: none; }
+    .node .label { transform: none; }
+    :is(.node, .icon-shape) .label foreignObject { x: 0px; y: 0px; overflow: visible; }
+    :is(.node, .icon-shape) foreignObject div { max-width: none !important; overflow: visible; }
+    :is(.node, .icon-shape) foreignObject div, :is(.node, .icon-shape) foreignObject p { margin: 0; padding: 0; text-align: left; white-space: nowrap; font: var(--weight, 400) var(--size, 35px)/1 Calibri, Arial, sans-serif; color: var(--ink, #000); }
+    :is(.node, .icon-shape) .visio-reference { color: var(--reference-ink, #0070c0); }
+    .node .labelBkg, .node rect.text, .node .background { display: none; }
+    /* Position the icon node itself and clear the generated centering offset on its artwork. */
+    .icon-shape g[transform]:not(.label, .icon-shape svg g) { transform: var(--icon-scale) !important; }
+    .icon-shape .label { transform: var(--caption, none); }
+    .icon-shape .labelBkg, .icon-shape .nodeLabel, .icon-shape p { background: transparent !important; }
+    .icon-shape path:not(.icon-shape svg path) { display: none; }
+    path[id*="L_"] { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    path.edge-thickness-invisible { display: none; }
+    g.cluster:is([id="pageFrame"], [id$="-pageFrame"]) rect:first-child { x: 0px; y: 0px; width: 1486px; height: 1161px; rx: 0; ry: 0; fill: #fff !important; stroke: none !important; }
+    g.cluster:is([id="region"], [id$="-region"]) rect:first-child { display: none; }
+    g.cluster:is([id="vnet"], [id$="-vnet"]) rect:first-child { x: 510px; y: 126px; width: 872px; height: 910px; rx: 0; ry: 0; fill: none !important; stroke: #00b0f0 !important; stroke-width: 6px; stroke-dasharray: 0 18.35; stroke-linecap: round; }
+    g.cluster:is([id="subnet"], [id$="-subnet"]) rect:first-child { x: 598px; y: 222px; width: 704px; height: 720px; rx: 0; ry: 0; fill: none !important; stroke: #00b050 !important; stroke-width: 10px; stroke-dasharray: 30 29; stroke-linecap: round; }
+    g[id*="flowchart-user-"] { transform: translate(10.58px, 511px); --icon-scale: scale(1.345); --caption: translate(11.42px, -34px); }
+    g[id*="flowchart-publicIp-"] { transform: translate(280.765px, 510.031px); --icon-scale: scale(1.618, 1.609); --caption: translate(-68.765px, 107.969px); }
+    g[id*="flowchart-vnetMark-"] { transform: translate(1291.282px, 46.433px); --icon-scale: scale(2.256, 2.266); --caption: translate(-225.282px, 36.567px); }
+    g[id*="flowchart-vm-"] { transform: translate(675.667px, 281.583px); --icon-scale: scale(7.639); --caption: translate(124.333px, 538.417px); --reference-ink: #00b050; }
+    g[id*="flowchart-attestation-"] { transform: translate(1106.735px, 283.608px); --icon-scale: scale(1.632, 1.664); }
+    g[id*="flowchart-networkInterface-"] { transform: translate(578.765px, 506.9px); --icon-scale: scale(1.618, 1.85); --caption: translate(-42.765px, 118.1px); --reference-ink: #00b0f0; }
+    g[id*="flowchart-osDisk-"] { transform: translate(1056.577px, 643.512px); --icon-scale: scale(2.42); --caption: translate(-47.577px, -18.512px); --reference-ink: #00b050; }
+    g[id*="flowchart-subnetMark-"] { transform: translate(540.323px, 151.101px); --icon-scale: scale(1.574, 1.969); --caption: translate(94.677px, 27.899px); --reference-ink: #00b0f0; }
+    g[id*="flowchart-nsg-"] { transform: translate(530.745px, 857px); --icon-scale: scale(1.868, 1.903); --caption: translate(105.255px, 95px); --reference-ink: #00b0f0; }
+    g[id*="flowchart-regionMark-"] { transform: translate(1242px, 989px); }
+    g[id*="flowchart-attestationLabel-"] { transform: translate(996px, 255px); --reference-ink: #00b050; }
+    g[id*="flowchart-attestationLine-"] { transform: translate(982px, 301px); }
+    g[id*="flowchart-regionName-"] { transform: translate(1050px, 1043px); --weight: 700; }
+    g[id*="flowchart-regionLine-"] { transform: translate(1094px, 1090px); --weight: 700; }
+    g[id*="flowchart-rdpLabel-"] { transform: translate(128px, 572px); --size: 25px; }
+    path[id*="L_regionMark_regionLine_"] { display: inline; d: path("M 444 1132 H 1456 V 24 H 444 V 486 H 202 V 684 H 444 Z"); fill: none !important; stroke: #002060 !important; stroke-width: 4px !important; stroke-dasharray: 26 18; }
+    path[id*="L_user_networkInterface_"], path[id*="L_user_vm_"] { display: none; }
+
+    g[id*="flowchart-legend-"] { transform: translate(15px, 842px); }
+    .key-panel { display: block; box-sizing: border-box; width: 330px; outline: 5px dashed #f00; outline-offset: -2.5px; padding: 14px 19px 0; background: white; }
+    .key-flows { height: 118px; }
+    .key-scopes { height: 169px; padding: 8px 22px 0; }
+    .key-row { display: flex; position: relative; align-items: center; gap: 10px; height: 50px; font-size: 40px; font-weight: 700; color: var(--key-ink, #000); }
+    .key-row::before { content: ""; width: 130px; height: 4.5px; border-radius: 3px; background: var(--key-stroke, currentColor); }
+    .key-flows .key-row::after { content: ""; position: absolute; left: 96px; width: 24px; height: 24px; border-style: solid; border-color: var(--key-line, #000); border-width: 4.5px 4.5px 0 0; transform: rotate(45deg); }
+    .key-auth { --key-line: #00b0f0; --key-stroke: repeating-linear-gradient(90deg, var(--key-line) 0 35px, transparent 35px 59px); }
+    .key-scopes .key-row { height: 53px; gap: 12px; font-size: 39px; }
+    .key-scopes .key-row::before { width: 62px; background: repeating-linear-gradient(90deg, var(--key-line, currentColor) 0 7px, transparent 7px 13px); }
+    .key-subnet { --key-ink: #00b050; }
+    .key-vnet { --key-ink: #00b8e8; --key-line: #00b0f0; }
+    .key-region { --key-ink: #003487; }
+
+    /* Mermaid draws its edges below the nodes. The Visio connectors cross in front of the artwork. */
+    g[id*="flowchart-connectorLayer-"] { transform: translate(68px, 493px); }
+    .visio-connectors, .visio-region { display: block; }
+    .visio-region path, .visio-region circle { fill: #0078d4; stroke: none; }
+    .visio-connectors path { fill: none; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+
   flowchart:
-    rankSpacing: 32
-    nodeSpacing: 24
-    diagramPadding: 8
-  themeCSS: >-
-    .icon-shape .labelBkg, .icon-shape p,
-    .image-shape .labelBkg, .image-shape p,
-    .edgeLabels .edgeLabel, .edgeLabels .labelBkg, .edgeLabels .edgeLabel p {
-        background: transparent !important;
-    }
+    rankSpacing: 12
+    nodeSpacing: 12
+    diagramPadding: 0
 ---
 flowchart LR
-    classDef ResourceGroupBoundary fill:none,stroke:deepskyblue,stroke-width:3px,stroke-dasharray:6 4,color:deepskyblue,filter:none
-    classDef VirtualNetworkBoundary fill:none,stroke:steelblue,stroke-width:2px,stroke-dasharray:8 4,color:steelblue,filter:none
-    classDef SubnetBoundary fill:none,stroke:slategray,stroke-width:2px,stroke-dasharray:3 3,color:slategray,filter:none
-    rdpClient@{ icon: "azure:users", label: "Allowed RDP client", pos: "b", h: 72 }
-    subgraph resourceGroup ["Resource group: Win11ArmRG"]
-        direction LR
-        publicIp@{ icon: "azure:public-ip-addresses", label: "Win11ArmPIP (public IP)", pos: "b", h: 72 }
-        vm@{ icon: "azure:virtual-machine", label: "Win11ArmVM (E4ps_v7)", pos: "b", h: 72 }
-        nsg@{ icon: "azure:network-security-groups", label: "Win11ArmNSG", pos: "b", h: 72 }
-        osDisk@{ icon: "azure:disks", label: "Win11ArmOS (Standard SSD)", pos: "b", h: 72 }
-        attestation@{ icon: "azure:extensions", label: "GuestAttestation", pos: "b", h: 72 }
-        subgraph virtualNetwork ["VNet: Win11ArmVN (192.168.0.0/28)"]
-            direction LR
-            subgraph subnet ["Default subnet (192.168.0.0/29)"]
-                direction LR
-                networkInterface@{ icon: "azure:network-interfaces", label: "Win11ArmNIC", pos: "b", h: 72 }
+    %% CSS pins the Visio layout. SVG supplies the foreground connectors and linked cloud.
+    classDef RegionBoundary fill:none,stroke:navy,stroke-width:4px,stroke-dasharray:26 17,color:navy,filter:none
+    classDef VirtualNetworkBoundary fill:none,stroke:#00b0f0,stroke-width:6px,stroke-dasharray:0 18.35,color:#00b0f0,filter:none
+    classDef SubnetBoundary fill:none,stroke:#00b050,stroke-width:10px,stroke-dasharray:30 29,color:#00b050,filter:none
+    subgraph pageFrame [" "]
+        user@{ icon: "azure:users", label: "User", h: 72 }
+        rdpLabel@{ shape: text, label: "RDP" }
+        subgraph region [" "]
+            publicIp@{ icon: "azure:public-ip-addresses", label: "<span class='visio-reference'>R3</span>: Win11ArmPIP", h: 72 }
+            regionMark@{ shape: text, label: "<svg class='visio-region' xmlns='http://www.w3.org/2000/svg' width='210' height='137' viewBox='0 90 512 332' aria-hidden='true'><path d='M275 138C255 109 223 90 187 90C145 90 109 116 92 154H87C39 154 1 192 1 239S39 323 87 323H305V297H87C54 297 27 271 27 239S54 180 87 180H112C121 143 151 116 187 116C213 116 235 128 250 147C258 143 267 140 275 138Z' fill='rgb(0, 120, 212)' stroke='none'/><path d='M126 278C143 257 167 243 191 240C202 187 250 149 305 149C349 149 388 174 409 214C466 215 511 260 511 318C511 375 465 422 407 422H198C154 422 118 389 110 342H265A52 52 0 1 0 265 278Z' fill='rgb(0, 120, 212)' stroke='none'/><circle cx='305' cy='310' r='32.5' fill='rgb(0, 120, 212)' stroke='none'/></svg>" }
+            regionName@{ shape: text, label: "<span class='visio-reference'>R1</span>: Des Moines" }
+            regionLine@{ shape: text, label: "CentralUS" }
+            subgraph vnet [" "]
+                vnetMark@{ icon: "azure:virtual-networks", label: "<span class='visio-reference'>R2</span>: WinArm11VN", h: 72 }
+                nsg@{ icon: "azure:network-security-groups", label: "<span class='visio-reference'>V3</span>: Win11ArmNSG", h: 72 }
+                subgraph subnet [" "]
+                    vm@{ icon: "azure:virtual-machine", label: "<span class='visio-reference'>S1</span>: Win11ArmVM", h: 72 }
+                    attestation@{ icon: "azure:extensions", pos: "b", h: 72 }
+                    networkInterface@{ icon: "azure:network-interfaces", label: "<span class='visio-reference'>V2</span>: Win11ArmNic", h: 72 }
+                    osDisk@{ icon: "azure:disks", label: "<span class='visio-reference'>S2</span>: Win11ArmOS", h: 72 }
+                    subnetMark@{ icon: "azure:subnet", label: "<span class='visio-reference'>V1</span>: Default Subnet", h: 72 }
+                    attestationLabel@{ shape: text, label: "<span class='visio-reference'>S3</span>: Guest" }
+                    attestationLine@{ shape: text, label: "Attestation" }
+                end
             end
+            regionMark ~~~ regionLine
         end
-        publicIp --> networkInterface
-        networkInterface --> vm
-        nsg -.->|Applied to subnet| subnet
-        vm -.->|OS disk| osDisk
-        vm -.->|VM extension| attestation
+        legend@{
+            shape: text
+            label: >-
+                <span class='key-panel key-flows'><span class='key-row'>Network</span><span class='key-row key-auth'>AuthN</span></span>
+                <span class='key-panel key-scopes'><span class='key-row key-subnet'>Subnet</span><span class='key-row key-vnet'>Vnet</span><span class='key-row key-region'>Region</span></span>
+        }
+        user ~~~ legend
+        user -->|RDP| networkInterface
+        user <-.-> vm
     end
-    rdpClient -->|RDP TCP 3389| publicIp
+    connectorLayer@{ shape: text, label: "<svg class='visio-connectors' xmlns='http://www.w3.org/2000/svg' width='758' height='134' viewBox='68 493 758 134'><path d='M112 605H593 M576 588L593 605 576 622' style='stroke:#000'/><path d='M73 515H821' style='stroke:#00b0f0' stroke-dasharray='35 24'/><path d='M90 498L73 515 90 532 M804 498L821 515 804 532' style='stroke:#00b0f0'/></svg>" }
+    connectorLayer ~~~ user
     class subnet SubnetBoundary
-    class virtualNetwork VirtualNetworkBoundary
-    class resourceGroup ResourceGroupBoundary
+    class vnet VirtualNetworkBoundary
+    class region RegionBoundary

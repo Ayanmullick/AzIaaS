@@ -2,16 +2,16 @@
 
 I wanted to explore [Azure Cobalt VMs][1]. This example uses Azure PowerShell to deploy a [Generation 2][2] Windows 11 Arm VM on Cobalt 200 with Trusted Launch and boot diagnostics. The sample resource names follow a basic [naming convention][11].
 
-[Read in FieldNotes][12] · [Launch Azure Cloud Shell](https://shell.azure.com/powershell) · [View PowerShell source](../AzVM/AzVM.ps1)
+[View full article][12] · [Launch Azure Cloud Shell](https://shell.azure.com/powershell) · [View PowerShell source](../AzVM/AzVM.ps1)
 
-<details>
+<figure style="float:right; width:40%;">
+<details open>
 <summary>Deployment architecture</summary>
-
-[View Mermaid source](./DeployWindows11ArmVM.mmd)
 
 <!-- code-include: {"path":"./DeployWindows11ArmVM.mmd","language":"mermaid"} -->
 
 </details>
+</figure>
 
 Sign in to the intended Azure subscription and create `Win11ArmRG` before running the example. The script uses `Win11Arm` as the name prefix and `centralus` for the resources. `$Scope` holds the resource group name, and `$Params` adds the location for cmdlets that need it. Both are reused through [splatting][3]. Run this example with resource names that are available in the target group.
 
@@ -40,11 +40,14 @@ The VM uses [`Standard_E4ps_v7`][5], a Standard SSD OS disk, and the `latest` ve
 
 </details>
 
-## Deploy and verify
-
 `New-AzVM` uses `-IfNoneMatch '*'` to prevent that request from updating an existing VM. The script then installs the [Guest Attestation extension][13] for boot integrity monitoring. The final list puts the guest OS, security settings, VM status messages, and extension provisioning state in one block you can copy.
 
+<details open>
+<summary id="deploy-and-verify">Deploy and verify</summary>
+
 <!-- code-include: {"path":"../AzVM/AzVM.ps1","region":"DeployAndVerifyVM","language":"powershell"} -->
+
+</details>
 
 <details>
 <summary>Recorded verification values</summary>
