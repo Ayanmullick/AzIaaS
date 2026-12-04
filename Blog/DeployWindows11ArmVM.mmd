@@ -49,8 +49,10 @@ config:
     .key-row::before { content: ""; width: 130px; height: 4.5px; border-radius: 3px; background: var(--key-stroke, currentColor); }
     .key-flows .key-row::after { content: ""; position: absolute; left: 96px; width: 24px; height: 24px; border-style: solid; border-color: var(--key-line, var(--text, #000)); border-width: 4.5px 4.5px 0 0; transform: rotate(45deg); }
     .key-auth { --key-line: #00b0f0; --key-stroke: repeating-linear-gradient(90deg, var(--key-line) 0 35px, transparent 35px 59px); }
-    .key-scopes .key-row { height: 53px; gap: 12px; font-size: 39px; }
+    .key-scopes .key-row { height: 53px; gap: 12px; font-size: 39px; font-weight: 400; }
     .key-scopes .key-row::before { width: 62px; background: repeating-linear-gradient(90deg, var(--key-line, currentColor) 0 7px, transparent 7px 13px); }
+    .key-scopes .key-row span { color: inherit; }
+    .key-initial { font-weight: 700; text-decoration: underline; }
     .key-subnet { --key-ink: #00b050; }
     .key-vnet { --key-ink: #00b8e8; --key-line: #00b0f0; }
     .key-region { color: #003487; color: light-dark(#003487, #8ab8ff); }
@@ -98,7 +100,7 @@ flowchart LR
             shape: text
             label: >-
                 <span class='key-panel key-flows'><span class='key-row'>Network</span><span class='key-row key-auth'>AuthN</span></span>
-                <span class='key-panel key-scopes'><span class='key-row key-subnet'>Subnet</span><span class='key-row key-vnet'>Vnet</span><span class='key-row key-region'>Region</span></span>
+                <span class='key-panel key-scopes'><span class='key-row key-subnet'><span><span class='key-initial'>S</span>ubnet</span></span><span class='key-row key-vnet'><span><span class='key-initial'>V</span>Net</span></span><span class='key-row key-region'><span><span class='key-initial'>R</span>egion</span></span></span>
         }
         user ~~~ legend
         user -->|RDP| networkInterface
