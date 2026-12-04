@@ -9,7 +9,7 @@ config:
     .node .label { transform: none; }
     :is(.node, .icon-shape) .label foreignObject { x: 0px; y: 0px; overflow: visible; }
     :is(.node, .icon-shape) foreignObject div { max-width: none !important; overflow: visible; }
-    :is(.node, .icon-shape) foreignObject div, :is(.node, .icon-shape) foreignObject p { margin: 0; padding: 0; text-align: left; white-space: nowrap; font: var(--weight, 400) var(--size, 35px)/1 Calibri, Arial, sans-serif; color: var(--ink, #000); }
+    :is(.node, .icon-shape) foreignObject div, :is(.node, .icon-shape) foreignObject p { margin: 0; padding: 0; text-align: left; white-space: nowrap; font: var(--weight, 400) var(--size, 35px)/1 Calibri, Arial, sans-serif; color: var(--ink, var(--text, #000)); }
     :is(.node, .icon-shape) .visio-reference { color: var(--reference-ink, #0070c0); }
     .node .labelBkg, .node rect.text, .node .background { display: none; }
     /* Position the icon node itself and clear the generated centering offset on its artwork. */
@@ -19,7 +19,7 @@ config:
     .icon-shape path:not(.icon-shape svg path) { display: none; }
     path[id*="L_"] { fill: none; stroke-linecap: round; stroke-linejoin: round; }
     path.edge-thickness-invisible { display: none; }
-    g.cluster:is([id="pageFrame"], [id$="-pageFrame"]) rect:first-child { x: 0px; y: 0px; width: 1486px; height: 1161px; rx: 0; ry: 0; fill: #fff !important; stroke: none !important; }
+    g.cluster:is([id="pageFrame"], [id$="-pageFrame"]) rect:first-child { x: 0px; y: 0px; width: 1486px; height: 1161px; rx: 0; ry: 0; fill: var(--bg, #fff) !important; stroke: none !important; }
     g.cluster:is([id="region"], [id$="-region"]) rect:first-child { display: none; }
     g.cluster:is([id="vnet"], [id$="-vnet"]) rect:first-child { x: 510px; y: 126px; width: 872px; height: 910px; rx: 0; ry: 0; fill: none !important; stroke: #00b0f0 !important; stroke-width: 6px; stroke-dasharray: 0 18.35; stroke-linecap: round; }
     g.cluster:is([id="subnet"], [id$="-subnet"]) rect:first-child { x: 598px; y: 222px; width: 704px; height: 720px; rx: 0; ry: 0; fill: none !important; stroke: #00b050 !important; stroke-width: 10px; stroke-dasharray: 30 29; stroke-linecap: round; }
@@ -38,22 +38,22 @@ config:
     g[id*="flowchart-regionName-"] { transform: translate(1050px, 1043px); --weight: 700; }
     g[id*="flowchart-regionLine-"] { transform: translate(1094px, 1090px); --weight: 700; }
     g[id*="flowchart-rdpLabel-"] { transform: translate(128px, 572px); --size: 25px; }
-    path[id*="L_regionMark_regionLine_"] { display: inline; d: path("M 444 1132 H 1456 V 24 H 444 V 486 H 202 V 684 H 444 Z"); fill: none !important; stroke: #002060 !important; stroke-width: 4px !important; stroke-dasharray: 26 18; }
+    path[id*="L_regionMark_regionLine_"] { display: inline; d: path("M 444 1132 H 1456 V 24 H 444 V 486 H 202 V 684 H 444 Z"); fill: none !important; stroke: #002060 !important; stroke: light-dark(#002060, #8ab8ff) !important; stroke-width: 4px !important; stroke-dasharray: 26 18; }
     path[id*="L_user_networkInterface_"], path[id*="L_user_vm_"] { display: none; }
 
     g[id*="flowchart-legend-"] { transform: translate(15px, 842px); }
-    .key-panel { display: block; box-sizing: border-box; width: 330px; outline: 5px dashed #f00; outline-offset: -2.5px; padding: 14px 19px 0; background: white; }
+    .key-panel { display: block; box-sizing: border-box; width: 330px; outline: 5px dashed #f00; outline-offset: -2.5px; padding: 14px 19px 0; background: var(--bg, #fff); }
     .key-flows { height: 118px; }
     .key-scopes { height: 169px; padding: 8px 22px 0; }
-    .key-row { display: flex; position: relative; align-items: center; gap: 10px; height: 50px; font-size: 40px; font-weight: 700; color: var(--key-ink, #000); }
+    .key-row { display: flex; position: relative; align-items: center; gap: 10px; height: 50px; font-size: 40px; font-weight: 700; color: var(--key-ink, var(--text, #000)); }
     .key-row::before { content: ""; width: 130px; height: 4.5px; border-radius: 3px; background: var(--key-stroke, currentColor); }
-    .key-flows .key-row::after { content: ""; position: absolute; left: 96px; width: 24px; height: 24px; border-style: solid; border-color: var(--key-line, #000); border-width: 4.5px 4.5px 0 0; transform: rotate(45deg); }
+    .key-flows .key-row::after { content: ""; position: absolute; left: 96px; width: 24px; height: 24px; border-style: solid; border-color: var(--key-line, var(--text, #000)); border-width: 4.5px 4.5px 0 0; transform: rotate(45deg); }
     .key-auth { --key-line: #00b0f0; --key-stroke: repeating-linear-gradient(90deg, var(--key-line) 0 35px, transparent 35px 59px); }
     .key-scopes .key-row { height: 53px; gap: 12px; font-size: 39px; }
     .key-scopes .key-row::before { width: 62px; background: repeating-linear-gradient(90deg, var(--key-line, currentColor) 0 7px, transparent 7px 13px); }
     .key-subnet { --key-ink: #00b050; }
     .key-vnet { --key-ink: #00b8e8; --key-line: #00b0f0; }
-    .key-region { --key-ink: #003487; }
+    .key-region { color: #003487; color: light-dark(#003487, #8ab8ff); }
 
     /* Mermaid draws its edges below the nodes. The Visio connectors cross in front of the artwork. */
     g[id*="flowchart-connectorLayer-"] { transform: translate(68px, 493px); }
@@ -104,7 +104,7 @@ flowchart LR
         user -->|RDP| networkInterface
         user <-.-> vm
     end
-    connectorLayer@{ shape: text, label: "<svg class='visio-connectors' xmlns='http://www.w3.org/2000/svg' width='758' height='134' viewBox='68 493 758 134'><path d='M112 605H593 M576 588L593 605 576 622' style='stroke:#000'/><path d='M73 515H821' style='stroke:#00b0f0' stroke-dasharray='35 24'/><path d='M90 498L73 515 90 532 M804 498L821 515 804 532' style='stroke:#00b0f0'/></svg>" }
+    connectorLayer@{ shape: text, label: "<svg class='visio-connectors' xmlns='http://www.w3.org/2000/svg' width='758' height='134' viewBox='68 493 758 134'><path d='M112 605H593 M576 588L593 605 576 622' style='stroke:var(--text, #000)'/><path d='M73 515H821' style='stroke:#00b0f0' stroke-dasharray='35 24'/><path d='M90 498L73 515 90 532 M804 498L821 515 804 532' style='stroke:#00b0f0'/></svg>" }
     connectorLayer ~~~ user
     class subnet SubnetBoundary
     class vnet VirtualNetworkBoundary
